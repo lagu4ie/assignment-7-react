@@ -1,69 +1,280 @@
-# EventFinder - Starter Code
+# EventFinder - React Event Discovery Application
 
-This is the starter application for **Assignment 9: Making Your App Work on Every Screen**.
+## Project Overview
 
-## Current Problems
+EventFinder is a React Single Page Application (SPA) that allows users to discover upcoming concerts, sporting events, and entertainment activities using the Ticketmaster Discovery API.
 
-This app is **broken on mobile devices**. Try these things to see the problems:
+This project was developed as part of the Final Project MVP assignment for CS381: Application Development II at Belmont Abbey College.
 
-1. Resize your browser window to 375px wide (phone size)
-2. Open it on your actual phone
-3. Use Chrome DevTools responsive mode
+The goal of this project is to demonstrate React component architecture, client-side routing, state management, API integration, responsive design, and unit testing.
 
-You'll see:
-- The header navigation doesn't fit
-- The sidebar and events grid don't stack properly
-- Text is too large on mobile
-- The event cards look stretched
-- Everything requires horizontal scrolling
+## Live Application
 
-## Setup Instructions
+Website:
+https://assignment-7-react-tau.vercel.app/
 
+GitHub Repository:
+https://github.com/lagu4ie/assignment-7-react
 
-1. Fork and clone down the repository to your own machine. Don't forgot to install dependencies
+## Features
+
+### Event Discovery
+- Browse upcoming events in New York.
+- View event names, dates, venues, and images.
+- Retrieve real event information from Ticketmaster.
+- Open individual event details.
+
+### Favorites System
+- Save events to a personal Favorites list.
+- Remove previously saved events.
+- View all saved events on a dedicated page.
+- Keep favorites after refreshing the browser using localStorage.
+- Share favorites state between components using React Context.
+
+### Navigation
+- Home page
+- Events listing page
+- Event details page
+- Favorites page
+- 404 Not Found page
+
+### Responsive Design
+- Mobile-first CSS styling.
+- Responsive navigation.
+- Flexible event cards.
+- Layouts for mobile, tablet, and desktop devices.
+
+## Technologies Used
+
+- React 19
+- JavaScript
+- HTML5
+- CSS3
+- Vite
+- React Router
+- React Context API
+- Ticketmaster Discovery API
+- Vitest
+- React Testing Library
+- Git and GitHub
+- Vercel
+
+## Project Structure
+
+```text
+src/
+├── components/
+│   ├── EventCard.jsx
+│   ├── EventCard.css
+│   ├── Header.jsx
+│   └── Header.css
+├── context/
+│   └── FavoritesContext.jsx
+├── pages/
+│   ├── Home.jsx
+│   ├── EventsList.jsx
+│   ├── EventDetail.jsx
+│   ├── Favorites.jsx
+│   └── NotFound.jsx
+├── services/
+│   └── ticketmaster.js
+├── tests/
+│   ├── EventCard.test.jsx
+│   ├── FavoritesContext.test.jsx
+│   └── Favorites.test.jsx
+├── App.jsx
+├── main.jsx
+└── setupTests.js
+```
+
+## Installation Instructions
+
+### 1. Clone the Repository
+
 ```bash
-git clone REPO_NAME
-cd REPO_NAME
+git clone https://github.com/lagu4ie/assignment-7-react.git
+```
+
+### 2. Open the Project Folder
+
+```bash
+cd assignment-7-react
+```
+
+### 3. Install Dependencies
+
+```bash
 npm install
 ```
-2. Start the development server and explore the starter code.
+
+### 4. Configure the Ticketmaster API
+
+Create a `.env` file in the project root.
+
+Add the following variable:
+
+```env
+VITE_TICKETMASTER_API_KEY=your_ticketmaster_api_key
+```
+
+Replace the placeholder with your Ticketmaster API key.
+
+Do not commit the `.env` file to GitHub.
+
+Note: Vite exposes `VITE_` environment variables in the client-side bundle. Use only an API key permitted for public browser use.
+
+### 5. Start the Development Server
+
 ```bash
 npm run dev
 ```
-3. Open the app in your browser and resize the window to see the problems! You'll notice that you need an API key before you can start.
-4. Get your Ticketmaster API key by doing the following
-    - Go to https://developer.ticketmaster.com/
-    - Click "Get Your API Key" or "Register"
-    - Create an account
-    - Click "Add a new app"
-    - Remove "OAuth product" from the Product field
-    - Click "Create application"
-    - Copy your **Consumer Key** - this is your API key!
 
-5. Create a `.env` file in the root of your project:
+Open the local URL displayed in the terminal, usually:
+
+http://localhost:5173/
+
+## Application Routes
+
+| Route | Description |
+|---|---|
+| `/` | Home page |
+| `/events` | Browse upcoming events |
+| `/events/:id` | View individual event details |
+| `/favorites` | View saved favorite events |
+| `*` | Display 404 Not Found page |
+
+## API Integration
+
+EventFinder uses the Ticketmaster Discovery API.
+
+API documentation:
+https://developer.ticketmaster.com/products-and-docs/apis/discovery-api/v2/
+
+The application uses two main API operations:
+
+1. Fetch upcoming events.
+2. Fetch details for a selected event.
+
+API requests are handled in:
+
+`src/services/ticketmaster.js`
+
+The application handles unsuccessful API responses and uses React state to manage fetched event data.
+
+## State Management
+
+EventFinder uses both local and global React state.
+
+### Local State
+
+React `useState` is used to manage component-specific information, including event data and loading status.
+
+### Global State
+
+React Context is used to manage favorite events across multiple components.
+
+The Favorites Context provides:
+
+- `favorites`
+- `addFavorite()`
+- `removeFavorite()`
+- `isFavorite()`
+
+Favorite events are also stored in browser localStorage to preserve them between page refreshes.
+
+## Unit Testing
+
+The project uses Vitest and React Testing Library.
+
+Tests cover:
+
+### EventCard
+- Displays event name.
+- Displays event date.
+- Displays venue information.
+- Provides the correct event details link.
+- Displays the Favorites button.
+
+### Favorites Context
+- Saves events successfully.
+- Removes saved events.
+- Updates localStorage.
+
+### Favorites Page
+- Displays a message when no favorites exist.
+- Displays previously saved events.
+
+Run all tests using:
+
 ```bash
-VITE_TICKETMASTER_API_KEY=your_actual_api_key_here
+npm test -- --run
 ```
 
-**Important:** Never commit your `.env` file to Git! It's already in `.gitignore`.
+At the time of MVP completion, all five automated tests passed across three test files.
 
-5. Run the app to see events!
+## Production Build
+
+Create a production build using:
+
 ```bash
-npm run dev
+npm run build
 ```
 
-Open http://localhost:5173 in your browser.
+The optimized application is generated in the `dist` directory.
 
-## Your Assignment
+## Deployment
 
-Make this application fully responsive using:
-- Mobile-first design approach
-- Responsive CSS units (rem, em, %, vw, vh)
-- CSS Flexbox and Grid
-- Media queries
-- Accessibility best practices
+EventFinder is deployed using Vercel.
 
-The app should look great on:
-- Mobile phones (320px - 480px)
-- Tablets (481px - 768px)
-- Desktops (769px and up)
+Deployment URL:
+https://assignment-7-react-tau.vercel.app/
+
+Deployment steps:
+
+1. Push the project to GitHub.
+2. Import the repository into Vercel.
+3. Select Vite as the framework.
+4. Configure the Ticketmaster environment variable.
+5. Set the build command to `npm run build`.
+6. Set the output directory to `dist`.
+7. Deploy the application.
+8. Verify that the live application works.
+
+## Screenshots
+
+Screenshots of the application can be added here:
+
+- Homepage
+- Events listing page
+- Event details page
+- Favorites page
+- Mobile layout
+
+## Known Limitations
+
+- Events are currently displayed for New York by default.
+- Category filters are not implemented yet.
+- Favorites are stored locally in the user's browser.
+- User accounts and authentication are not included in the MVP.
+- Event availability depends on the Ticketmaster API.
+
+## Future Improvements
+
+Planned features for the final version include:
+
+- Search events by city or location.
+- Search events by keyword.
+- Filter events by category.
+- Improve event discovery and sorting.
+- Add authentication and user accounts.
+- Expand automated testing.
+- Improve error handling and user feedback.
+- Enhance the mobile user experience.
+
+## Conclusion
+
+EventFinder demonstrates the essential functionality of a React Single Page Application.
+
+The MVP includes reusable React components, multiple routes, API integration, local and global state management, responsive design, automated testing, and deployment.
+
+This application provides a working foundation for future development and additional features.
