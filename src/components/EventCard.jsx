@@ -3,7 +3,21 @@ import { Link } from 'react-router-dom';
 import { useFavorites } from '../context/FavoritesContext';
 import './EventCard.css';
 
+
+/**
+ * Displays a Ticketmaster event and allows users
+ * to add or remove it from their favorites.
+ *
+ * @param {Object} props
+ * @param {Object} props.event - Ticketmaster event object
+ * @param {string} props.event.id - Unique event ID
+ * @param {string} props.event.name - Event name
+ * @param {Array<{url: string}>} [props.event.images]
+ * @param {Object} [props.event.dates]
+ * @param {Object} [props.event._embedded]
+ */
 function EventCard({ event }) {
+
   const { addFavorite, removeFavorite, isFavorite } = useFavorites();
 
   const venue = event._embedded?.venues?.[0];
