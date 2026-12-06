@@ -124,3 +124,16 @@
     align-items: center;
   }
 }
+
+/* Favorite button loading state */
+.favorite-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Favorite request error */
+.favorite-error {
+  color: #c0392b;
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+}

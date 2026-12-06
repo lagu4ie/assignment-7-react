@@ -1,35 +1,55 @@
-
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useFavorites } from '../context/FavoritesContext';
+import { useAuth } from '../context/AuthContext';
 import './EventCard.css';
 
-
 /**
- * Displays a Ticketmaster event and allows users
- * to add or remove it from their favorites.
- *
- * @param {Object} props
- * @param {Object} props.event - Ticketmaster event object
- * @param {string} props.event.id - Unique event ID
- * @param {string} props.event.name - Event name
- * @param {Array<{url: string}>} [props.event.images]
- * @param {Object} [props.event.dates]
- * @param {Object} [props.event._embedded]
+ * Displays a Ticketmaster event and allows authenticated
+ * users to save or remove it from their favorites.
  */
 function EventCard({ event }) {
+  const { user, loading: authLoading } = useAuth();
 
-  const { addFavorite, removeFavorite, isFavorite } = useFavorites();
+  const {
+    addFavorite,
+    removeFavorite,
+    isFavorite,
+    loading,
+  } = useFavorites();
+
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState(null);
 
   const venue = event._embedded?.venues?.[0];
   const saved = isFavorite(event.id);
 
-  const handleFavorite = () => {
-    if (saved) {
-      removeFavorite(event.id);
-    } else {
-      addFavorite(event);
+  async function handleFavorite() {
+    if (!user) {
+      navigate('/login', {
+        state: { from: location },
+      });
+      return;
     }
-  };
+
+    setSaving(true);
+    setError(null);
+
+    try {
+      if (saved) {
+        await removeFavorite(event.id);
+      } else {
+        await addFavorite(event);
+      }
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setSaving(false);
+    }
+  }
 
   return (
     <div className="event-card">
@@ -61,11 +81,22 @@ function EventCard({ event }) {
           type="button"
           onClick={handleFavorite}
           className="favorite-button"
+          disabled={saving || loading || authLoading}
           aria-pressed={saved}
-          aria-label={saved ? `Remove ${event.name} from favorites` : `Add ${event.name} to favorites`}
+          aria-label={
+            saved
+              ? `Remove ${event.name} from favorites`
+              : `Add ${event.name} to favorites`
+          }
         >
-          {saved ? '♥ Saved' : '♡ Save'}
+          {saving ? 'Please wait...' : saved ? '♥ Saved' : '♡ Save'}
         </button>
+
+        {error && (
+          <p className="favorite-error" role="alert">
+            {error}
+          </p>
+        )}
       </div>
     </div>
   );

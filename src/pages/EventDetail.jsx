@@ -9,19 +9,36 @@ function EventDetail() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchEventDetail();
-  }, [id]);
+  let active = true;
 
-  const fetchEventDetail = async () => {
+  async function fetchEventDetail() {
+    setLoading(true);
+
     try {
       const data = await getEventById(id);
-      setEvent(data);
-      setLoading(false);
+
+      if (active) {
+        setEvent(data);
+      }
     } catch (error) {
       console.error('Error fetching event:', error);
-      setLoading(false);
+
+      if (active) {
+        setEvent(null);
+      }
+    } finally {
+      if (active) {
+        setLoading(false);
+      }
     }
+  }
+
+  fetchEventDetail();
+
+  return () => {
+    active = false;
   };
+  }, [id]);
 
   if (loading) {
     return <div className="loading">Loading event details...</div>;
